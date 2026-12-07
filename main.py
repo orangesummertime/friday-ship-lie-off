@@ -17,8 +17,14 @@ def main():
     assert "\n" not in LINE, "entry must be a single line"
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+    out_path = os.path.join(out_dir, "entry.txt")
+    with open(out_path, "w", encoding="utf-8") as f:
         f.write(LINE)
+    # Read back what we wrote: the graded file must be exactly the line.
+    with open(out_path, encoding="utf-8") as f:
+        written = f.read()
+    assert written == LINE, "entry.txt does not match the line"
+    assert 1 <= len(written) <= 140 and "\n" not in written
 
 
 if __name__ == "__main__":
